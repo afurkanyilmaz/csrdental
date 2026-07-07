@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>CSR Dental — Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #090f11; }
+    * { box-sizing: border-box; }
+    a { text-decoration: none; }
+    input, textarea { font-family: inherit; }
+    @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    ::selection { background: rgba(176,141,74,0.25); color: #f3efe6; }
+    :focus-visible { outline: 2px solid #b08d4a; outline-offset: 2px; }
+  </style>
+</helmet>
+
+<div style="min-height: 100vh; background: #090f11; color: #e9efef; font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased;">
+
+  <!-- ============ HEADER ============ -->
+  <header data-screen-label="Header" style="position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(233,239,239,0.08); background: rgba(9,15,17,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 0 3rem; display: flex; height: 76px; align-items: center; justify-content: space-between;">
+      <a href="#" onClick="{{ goHome }}" style="display: flex; align-items: baseline; gap: 12px; color: #f3efe6; cursor: pointer;">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: -0.01em;">CSR Dental</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: #b08d4a;">EST. 2005</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 32px;">
+        <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="6">
+          <a href="#" onClick="{{ link.go }}" style="font-size: 13px; letter-spacing: 0.02em; color: {{ link.color }}; transition: color 0.25s; cursor: pointer;" style-hover="color: #f3efe6;">{{ link.label }}</a>
+        </sc-for>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <a href="tel:+902165190316" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #93a5a8; transition: color 0.25s;" style-hover="color: #f3efe6;">0216 519 03 16</a>
+        <a href="#" onClick="{{ goTeklif }}" style="position: relative; border: 1px solid rgba(176,141,74,0.5); border-radius: 999px; padding: 11px 24px; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; color: #d9bc85; transition: background 0.3s, color 0.3s, border-color 0.3s; cursor: pointer;" style-hover="background: #b08d4a; color: #090f11; border-color: #b08d4a;">
+          Fiyat Teklifi Al
+          <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; top: -8px; right: -8px; display: flex; height: 22px; min-width: 22px; align-items: center; justify-content: center; border-radius: 999px; background: #b08d4a; padding: 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; color: #090f11;">{{ cartCount }}</span>
+          </sc-if>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================= HOME ================================================= -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Ana Sayfa">
+
+    <section style="position: relative; overflow: hidden; background: #090f11;">
+      <div style="position: absolute; inset: 0; background-image: url('images/surface-sem-abae.jpg'); background-size: cover; background-position: center; opacity: 0.1; mix-blend-mode: screen; pointer-events: none;"></div>
+      <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(13,122,138,0.14), transparent 65%); pointer-events: none;"></div>
+      <div style="max-width: 1360px; margin: 0 auto; padding: 0 3rem; position: relative; display: grid; min-height: calc(100vh - 76px); grid-template-columns: repeat(12, 1fr); align-items: center; gap: 24px;">
+        <div style="position: absolute; left: 10px; top: 80px;">
+          <span style="writing-mode: vertical-rl; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(147,165,168,0.55);">B2B Dental Tedarik — İstanbul</span>
+        </div>
+        <div style="position: relative; z-index: 10; grid-column: 2 / span 7; padding: 6rem 0;">
+          <div style="display: flex; align-items: center; gap: 16px; animation: fade-up 0.9s cubic-bezier(0.22,1,0.36,1) both;">
+            <span style="height: 1px; width: 48px; background: linear-gradient(90deg, #b08d4a, transparent);"></span>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #b08d4a;">İmplant · Greft · Membran</p>
+          </div>
+          <h1 style="margin: 36px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(3.25rem, 6.8vw, 6.5rem); line-height: 1.0; letter-spacing: -0.028em; color: #f3efe6; animation: fade-up 0.9s 0.1s cubic-bezier(0.22,1,0.36,1) both;">
+            Kusursuz gülümseme,<br>
+            <em style="font-weight: 300; font-style: italic; color: #d9bc85;">doğru tedarikle</em> başlar.
+          </h1>
+          <p style="margin: 40px 0 0; max-width: 460px; font-size: 16px; line-height: 1.75; color: #93a5a8; animation: fade-up 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both;">
+            Beş yetkili implant markası, altı biyomateryal ürünü ve cerrahi ekipman — tek tedarikçiden, İstanbul'da aynı gün kapınızda.
+          </p>
+          <div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; animation: fade-up 0.9s 0.3s cubic-bezier(0.22,1,0.36,1) both;">
+            <a href="#" onClick="{{ goTeklif }}" style="display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #b08d4a; padding: 18px 36px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: #090f11; transition: background 0.3s, transform 0.3s; cursor: pointer;" style-hover="background: #c8a35e; transform: translateY(-2px);">
+              Fiyat Teklifi Al
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="https://wa.me/905304200839?text=Merhaba%2C%20dental%20%C3%BCr%C3%BCn%20tedariki%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #e9efef;">
+              WhatsApp'tan yazın
+              <span style="height: 1px; width: 36px; background: #b08d4a; transition: width 0.3s;"></span>
+            </a>
+          </div>
+          <div style="margin-top: 72px; display: flex; gap: 56px; border-top: 1px solid rgba(233,239,239,0.1); padding-top: 28px; animation: fade-up 0.9s 0.4s cubic-bezier(0.22,1,0.36,1) both;">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+              <div>
+                <p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 34px; font-weight: 400; letter-spacing: -0.01em; color: #f3efe6;">{{ s.value }}</p>
+                <p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(147,165,168,0.7);">{{ s.label }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="pointer-events: none; position: absolute; right: 24px; bottom: 0; top: 0; display: flex; width: 34%; align-items: center; justify-content: center;">
+          <div style="position: relative;">
+            <div style="position: absolute; inset: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(176,141,74,0.10), transparent 70%);"></div>
+            <div style="animation: float-slow 8s ease-in-out infinite;">
+              <img src="images/mars-implant.png" alt="Medigma Mars dental implant" style="height: 66vh; max-height: 680px; width: auto; filter: drop-shadow(0 60px 90px rgba(0,0,0,0.7)) drop-shadow(0 0 40px rgba(176,141,74,0.08));">
+            </div>
+            <p style="pointer-events: auto; position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: rgba(147,165,168,0.65);">MARS™ · AB/AE · Ø3.5–6.0 · Ti 6Al 4V ELI</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="overflow: hidden; border-top: 1px solid rgba(233,239,239,0.08); border-bottom: 1px solid rgba(233,239,239,0.08); background: #0c1417; padding: 28px 0;">
+      <div style="display: flex; width: max-content; gap: 88px; align-items: baseline; animation: marquee-scroll 32s linear infinite;">
+        <sc-for list="{{ marqueeBrands }}" as="b" hint-placeholder-count="10">
+          <span style="flex-shrink: 0; white-space: nowrap; font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 400; color: rgba(233,239,239,0.5);">{{ b.name }}<span style="margin-left: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(176,141,74,0.7);">{{ b.country }}</span></span>
+        </sc-for>
+      </div>
+    </div>
+
+    <section style="background: #f5f3ee; color: #10181a;">
+      <div style="max-width: 1360px; margin: 0 auto; padding: 8rem 3rem;">
+        <div style="margin-bottom: 64px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;">
+          <div>
+            <p style="margin: 0 0 20px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #a08348;">Katalog · 2026</p>
+            <h2 style="margin: 0; max-width: 640px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.04; letter-spacing: -0.025em;">Klinik iş akışınızın tamamı, <em style="font-style: italic; color: #0d7a8a;">tek indekste.</em></h2>
+          </div>
+        </div>
+        <div>
+          <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="5">
+            <a href="#" onClick="{{ cat.open }}" style="display: grid; grid-template-columns: 7rem 1fr auto; align-items: center; gap: 32px; padding: 40px 12px; border-top: 1px solid rgba(16,24,26,0.12); transition: background 0.35s, padding-left 0.35s; cursor: pointer;" style-hover="background: rgba(255,255,255,0.75); padding-left: 28px;">
+              <span style="font-family: 'Fraunces', Georgia, serif; font-size: 56px; font-weight: 300; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(16,24,26,0.35);">{{ cat.num }}</span>
+              <div style="min-width: 0;">
+                <span style="display: block; font-family: 'Fraunces', Georgia, serif; font-size: 30px; font-weight: 400; letter-spacing: -0.015em; color: #10181a;">{{ cat.name }}</span>
+                <span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.6; color: #5c6a6d;">{{ cat.oneLiner }}</span>
+              </div>
+              <span style="display: flex; height: 52px; width: 52px; align-items: center; justify-content: center; border: 1px solid rgba(16,24,26,0.18); border-radius: 50%; transition: background 0.3s, border-color 0.3s;" style-hover="background: #10181a;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10181a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </span>
+            </a>
+          </sc-for>
+          <div style="border-top: 1px solid rgba(16,24,26,0.12);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #090f11; position: relative; overflow: hidden;">
+      <div style="position: absolute; inset: 0; background-image: url('images/surface-sem-abae.jpg'); background-size: cover; background-position: center; opacity: 0.16; mix-blend-mode: screen; pointer-events: none;"></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #090f11 0%, transparent 30%, transparent 70%, #090f11 100%); pointer-events: none;"></div>
+      <div style="max-width: 1360px; margin: 0 auto; padding: 9rem 3rem; position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; gap: 32px;">
+        <div style="grid-column: span 7;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="height: 1px; width: 48px; background: linear-gradient(90deg, #b08d4a, transparent);"></span>
+            <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #b08d4a;">Medigma Biomedical GmbH · Almanya · 1992</p>
+          </div>
+          <h2 style="margin: 32px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.04; letter-spacing: -0.025em; color: #f3efe6;">
+            Alman mühendisliği.<br>
+            <span style="color: #93a5a8;">İstanbul'dan aynı gün kapınızda.</span>
+          </h2>
+          <p style="margin: 32px 0 0; max-width: 460px; font-size: 15px; line-height: 1.75; color: #93a5a8;">
+            Mars™, FixTite™-S, Fix-A-Dent™, Fix Konisch™ ve Fix-1™ — beş implant hattının tamamı CE işaretli ve EN ISO 13485 sertifikalı.
+          </p>
+          <div style="margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <sc-for list="{{ medigmaLines }}" as="line" hint-placeholder-count="5">
+              <span style="border: 1px solid rgba(176,141,74,0.35); border-radius: 999px; padding: 8px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #d9bc85;">{{ line }}</span>
+            </sc-for>
+          </div>
+          <a href="#" onClick="{{ goImplant }}" style="margin-top: 48px; display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: #f3efe6; cursor: pointer;">
+            Medigma ürün hatlarını inceleyin
+            <span style="height: 1px; width: 40px; background: #b08d4a;"></span>
+          </a>
+        </div>
+        <div style="grid-column: span 5; display: flex; justify-content: center;">
+          <div style="position: relative;">
+            <div style="position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(circle, rgba(13,122,138,0.12), transparent 70%);"></div>
+            <img src="images/fix-1-implant.png" alt="Medigma Fix-1 monoblok implant" style="position: relative; height: 480px; width: auto; filter: drop-shadow(0 50px 80px rgba(0,0,0,0.75));">
+            <p style="position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); white-space: nowrap; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: rgba(147,165,168,0.65);">FIX-1™ · MONOBLOK · Ø3.0–5.0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #f5f3ee; color: #10181a;">
+      <div style="max-width: 1360px; margin: 0 auto; padding: 8rem 3rem; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; gap: 40px;">
+        <div style="grid-column: span 5;">
+          <p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 15rem; line-height: 0.9; color: transparent; -webkit-text-stroke: 1.5px rgba(160,131,72,0.6);">81</p>
+        </div>
+        <div style="grid-column: span 7;">
+          <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.04; letter-spacing: -0.025em;">İl fark etmez, <em style="font-style: italic; color: #0d7a8a;">tedarik aynı.</em></h2>
+          <p style="margin: 20px 0 0; max-width: 460px; font-size: 15px; line-height: 1.75; color: #5c6a6d;">
+            Merkez ofisimiz İstanbul/Ataşehir'de; diğer 80 ile kargo ile bölgeye göre 1–3 iş günü içinde teslimat yapıyoruz.
+          </p>
+          <div style="margin-top: 36px; display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 12px;">
+            <sc-for list="{{ provinces }}" as="p" hint-placeholder-count="8">
+              <span style="font-size: 14px; color: #5c6a6d;">{{ p }}</span>
+            </sc-for>
+            <span style="font-size: 14px; font-weight: 500; color: #a08348;">+ 73 il daha</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #f5f3ee; color: #10181a; border-top: 1px solid rgba(16,24,26,0.1);">
+      <div style="max-width: 1360px; margin: 0 auto; padding: 7rem 3rem;">
+        <div style="margin-bottom: 48px; display: flex; align-items: flex-end; justify-content: space-between;">
+          <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; letter-spacing: -0.025em;">Sektörden notlar</h2>
+          <a href="#" onClick="{{ goBlog }}" style="display: inline-flex; align-items: center; gap: 10px; padding-bottom: 8px; font-size: 14px; font-weight: 500; color: #10181a; cursor: pointer;">
+            Tümü
+            <span style="height: 1px; width: 28px; background: #a08348;"></span>
+          </a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+          <sc-for list="{{ homePosts }}" as="post" hint-placeholder-count="3">
+            <a href="#" onClick="{{ goBlog }}" style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid rgba(16,24,26,0.25); padding: 28px 0 12px; transition: border-color 0.3s; cursor: pointer;" style-hover="border-color: #a08348;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a08348;">{{ post.date }} · {{ post.mins }} dk</span>
+              <span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: #10181a;">{{ post.title }}</span>
+              <span style="margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #5c6a6d;">
+                Okuyun
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #090f11; position: relative; overflow: hidden;">
+      <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(176,141,74,0.1), transparent 70%); pointer-events: none;"></div>
+      <div style="max-width: 1360px; margin: 0 auto; padding: 9rem 3rem; position: relative; text-align: center;">
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #b08d4a;">Aynı gün dönüş</p>
+        <h2 style="margin: 28px auto 0; max-width: 720px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.04; letter-spacing: -0.025em; color: #f3efe6;">Klinik ihtiyacınızı <em style="font-style: italic; color: #d9bc85;">bugün</em> netleştirelim.</h2>
+        <p style="margin: 28px auto 0; max-width: 440px; font-size: 15px; line-height: 1.75; color: #93a5a8;">Ürün listesini birlikte çıkaralım, aynı gün fiyat teklifi alın.</p>
+        <div style="margin-top: 48px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+          <a href="#" onClick="{{ goTeklif }}" style="display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #b08d4a; padding: 18px 36px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: #090f11; transition: background 0.3s, transform 0.3s; cursor: pointer;" style-hover="background: #c8a35e; transform: translateY(-2px);">Teklif Al</a>
+          <a href="https://wa.me/905304200839?text=Merhaba%2C%20fiyat%20teklifi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(233,239,239,0.2); border-radius: 999px; padding: 18px 36px; font-size: 14px; font-weight: 500; color: #e9efef; transition: border-color 0.3s;" style-hover="border-color: rgba(233,239,239,0.5);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#25d366"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            WhatsApp
+          </a>
+          <a href="tel:+902165190316" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(233,239,239,0.2); border-radius: 999px; padding: 18px 36px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #e9efef; transition: border-color 0.3s;" style-hover="border-color: rgba(233,239,239,0.5);">0216 519 03 16</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <!-- ================================================= KATEGORİ ================================================= -->
+  <sc-if value="{{ isCategory }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Kategori" style="background: #f5f3ee; color: #10181a; min-height: calc(100vh - 76px);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 5rem 3rem 7rem;">
+      <div style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a9799;">
+        <a href="#" onClick="{{ goHome }}" style="color: #8a9799; cursor: pointer;" style-hover="color: #10181a;">Ana Sayfa</a>
+        <span>/</span>
+        <span style="color: #a08348;">{{ activeCat.name }}</span>
+      </div>
+      <div style="margin-top: 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start;">
+        <div>
+          <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.025em;">{{ activeCat.name }}</h1>
+          <p style="margin: 28px 0 0; max-width: 520px; font-size: 16px; line-height: 1.75; color: #5c6a6d;">{{ activeCat.oneLiner }}</p>
+          <div style="margin-top: 40px; display: flex; gap: 40px; border-top: 1px solid rgba(16,24,26,0.12); padding-top: 24px;">
+            <sc-for list="{{ activeCat.heroSpecs }}" as="spec" hint-placeholder-count="3">
+              <div>
+                <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a9799;">{{ spec.label }}</p>
+                <p style="margin: 8px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #9a560c;">{{ spec.value }}</p>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 56px;">
+            <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #a08348;">Ürünler</p>
+            <sc-for list="{{ activeItems }}" as="item" hint-placeholder-count="6">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(16,24,26,0.1); padding: 18px 4px;">
+                <span style="font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 400; color: #10181a;">{{ item.name }}</span>
+                <button onClick="{{ item.toggle }}" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid {{ item.btnBorder }}; border-radius: 999px; background: {{ item.btnBg }}; padding: 9px 20px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; color: {{ item.btnColor }}; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; transition: background 0.25s, color 0.25s, border-color 0.25s; white-space: nowrap;">{{ item.btnLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#" onClick="{{ goTeklif }}" style="display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; background: #10181a; padding: 16px 32px; font-size: 14px; font-weight: 500; color: #f5f3ee; cursor: pointer; transition: background 0.3s;" style-hover="background: #0d7a8a;">
+              Seçilenlerle teklif iste
+              <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
+                <span style="display: flex; height: 22px; min-width: 22px; align-items: center; justify-content: center; border-radius: 999px; background: #b08d4a; padding: 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #090f11;">{{ cartCount }}</span>
+              </sc-if>
+            </a>
+            <a href="{{ waCategoryLink }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(16,24,26,0.2); border-radius: 999px; padding: 16px 32px; font-size: 14px; font-weight: 500; color: #10181a; transition: border-color 0.3s;" style-hover="border-color: #10181a;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#25d366"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              WhatsApp'tan sorun
+            </a>
+          </div>
+        </div>
+        <div style="position: sticky; top: 108px;">
+          <div style="position: relative; border: 1px solid rgba(16,24,26,0.14); border-radius: 20px; background: #ffffff; padding: 48px; display: flex; align-items: center; justify-content: center; min-height: 480px; box-shadow: 0 24px 60px -32px rgba(16,24,26,0.25);">
+            <div style="position: absolute; inset: 8px; border: 1px solid rgba(16,24,26,0.07); border-radius: 14px; pointer-events: none;"></div>
+            <img src="{{ activeCat.image }}" alt="{{ activeCat.name }}" style="max-height: 420px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 30px 50px rgba(16,24,26,0.3));">
+            <p style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); white-space: nowrap; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #8a9799;">{{ activeCat.caption }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================================================= BLOG ================================================= -->
+  <sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Blog" style="background: #f5f3ee; color: #10181a; min-height: calc(100vh - 76px);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 5rem 3rem 7rem;">
+      <p style="margin: 0 0 20px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #a08348;">Blog · Sektörden Notlar</p>
+      <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.025em;">Klinikler için rehberler</h1>
+      <div style="margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+        <sc-for list="{{ allPosts }}" as="post" hint-placeholder-count="9">
+          <div style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid rgba(16,24,26,0.25); padding: 28px 0 12px; transition: border-color 0.3s; cursor: pointer;" style-hover="border-color: #a08348;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a08348;">{{ post.date }} · {{ post.mins }} dk</span>
+            <span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: #10181a;">{{ post.title }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================================================= TEKLİF AL ================================================= -->
+  <sc-if value="{{ isTeklif }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Teklif Al" style="background: #f5f3ee; color: #10181a; min-height: calc(100vh - 76px);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 5rem 3rem 7rem;">
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start;">
+          <div>
+            <p style="margin: 0 0 20px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: #a08348;">Fiyat Teklifi</p>
+            <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.04; letter-spacing: -0.025em;">Aynı gün <em style="font-style: italic; color: #0d7a8a;">dönüş</em> yapıyoruz.</h1>
+            <p style="margin: 24px 0 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: #5c6a6d;">Formu doldurun; ekibimiz mesai saatleri içinde aynı gün fiyat listesiyle dönüş yapsın. Dilerseniz ürün sayfalarından listeye ürün ekleyebilirsiniz.</p>
+            <div style="margin-top: 48px;">
+              <p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #8a9799;">Teklif listeniz — {{ cartCount }} ürün</p>
+              <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <sc-for list="{{ cartItems }}" as="item" hint-placeholder-count="3">
+                    <button onClick="{{ item.remove }}" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(160,131,72,0.5); border-radius: 999px; background: rgba(176,141,74,0.1); padding: 8px 16px; font-size: 13px; color: #10181a; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif;" style-hover="border-color: #9a560c;">
+                      {{ item.name }}
+                      <span style="color: #a08348; font-size: 15px; line-height: 1;">×</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noCart }}" hint-placeholder-val="{{ true }}">
+                <p style="margin: 0; font-size: 14px; color: #8a9799;">Henüz ürün eklemediniz — <a href="#" onClick="{{ goImplant }}" style="color: #0d7a8a; cursor: pointer;">ürün sayfalarına göz atın</a> ya da ihtiyacınızı aşağıya yazın.</p>
+              </sc-if>
+            </div>
+          </div>
+          <div style="border: 1px solid rgba(16,24,26,0.14); border-radius: 20px; background: #ffffff; padding: 48px; box-shadow: 0 24px 60px -32px rgba(16,24,26,0.25);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <label style="display: flex; flex-direction: column; gap: 8px; grid-column: span 2;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a9799;">Klinik / Kurum adı *</span>
+                <input value="{{ fClinic }}" onChange="{{ onClinic }}" placeholder="Örn. Ata Ağız ve Diş Sağlığı" style="border: 1px solid rgba(16,24,26,0.18); border-radius: 12px; padding: 14px 16px; font-size: 14px; background: #fbfaf7; color: #10181a; outline: none;">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a9799;">Yetkili adı *</span>
+                <input value="{{ fName }}" onChange="{{ onName }}" placeholder="Ad Soyad" style="border: 1px solid rgba(16,24,26,0.18); border-radius: 12px; padding: 14px 16px; font-size: 14px; background: #fbfaf7; color: #10181a; outline: none;">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a9799;">Telefon *</span>
+                <input value="{{ fPhone }}" onChange="{{ onPhone }}" placeholder="05xx xxx xx xx" style="border: 1px solid rgba(16,24,26,0.18); border-radius: 12px; padding: 14px 16px; font-size: 14px; background: #fbfaf7; color: #10181a; outline: none;">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 8px; grid-column: span 2;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a9799;">E-posta</span>
+                <input value="{{ fEmail }}" onChange="{{ onEmail }}" placeholder="ornek@klinik.com" style="border: 1px solid rgba(16,24,26,0.18); border-radius: 12px; padding: 14px 16px; font-size: 14px; background: #fbfaf7; color: #10181a; outline: none;">
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 8px; grid-column: span 2;">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a9799;">İhtiyacınız / notunuz</span>
+                <textarea value="{{ fNote }}" onChange="{{ onNote }}" rows="4" placeholder="Örn. Aylık 20 implant + greft ihtiyacımız var..." style="border: 1px solid rgba(16,24,26,0.18); border-radius: 12px; padding: 14px 16px; font-size: 14px; background: #fbfaf7; color: #10181a; outline: none; resize: vertical; font-family: inherit;"></textarea>
+              </label>
+            </div>
+            <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 16px 0 0; font-size: 13px; color: #9a3412;">Lütfen klinik adı, yetkili adı ve telefon alanlarını doldurun.</p>
+            </sc-if>
+            <button onClick="{{ submitForm }}" style="margin-top: 28px; width: 100%; border: none; border-radius: 999px; background: #b08d4a; padding: 18px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: #090f11; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; transition: background 0.3s;" style-hover="background: #c8a35e;">Teklif İsteğini Gönder</button>
+            <p style="margin: 16px 0 0; text-align: center; font-size: 12px; color: #8a9799;">Ya da doğrudan arayın: <a href="tel:+902165190316" style="color: #0d7a8a;">0216 519 03 16</a></p>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width: 560px; margin: 6rem auto; text-align: center;">
+          <span style="display: inline-flex; height: 72px; width: 72px; align-items: center; justify-content: center; border: 1px solid rgba(160,131,72,0.5); border-radius: 50%; background: rgba(176,141,74,0.1);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a08348" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <h1 style="margin: 32px 0 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 2.75rem; line-height: 1.05; letter-spacing: -0.02em;">Talebiniz alındı.</h1>
+          <p style="margin: 20px 0 0; font-size: 15px; line-height: 1.75; color: #5c6a6d;">Ekibimiz mesai saatleri içinde <strong style="color: #10181a;">aynı gün</strong> fiyat listesiyle dönüş yapacak. Acil ihtiyaçlar için: <a href="tel:+902165190316" style="color: #0d7a8a;">0216 519 03 16</a></p>
+          <a href="#" onClick="{{ resetForm }}" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #10181a; cursor: pointer;">
+            Ana sayfaya dön
+            <span style="height: 1px; width: 28px; background: #a08348;"></span>
+          </a>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ FOOTER ============ -->
+  <footer data-screen-label="Footer" style="background: #06090b; border-top: 1px solid rgba(233,239,239,0.08);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 3rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(233,239,239,0.06); flex-wrap: wrap;">
+      <div>
+        <p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 400; color: #f3efe6;">Bültenimize katılın</p>
+        <p style="margin: 6px 0 0; font-size: 13px; color: #93a5a8;">Yeni ürünler ve kampanyalardan ilk siz haberdar olun.</p>
+      </div>
+      <sc-if value="{{ newsletterIdle }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 10px;">
+          <input value="{{ fNews }}" onChange="{{ onNews }}" type="email" placeholder="E-posta adresiniz" style="width: 280px; border: 1px solid rgba(233,239,239,0.15); border-radius: 999px; padding: 13px 20px; font-size: 13px; background: rgba(233,239,239,0.05); color: #f3efe6; outline: none;">
+          <button onClick="{{ submitNews }}" style="border-radius: 999px; background: #b08d4a; border: none; padding: 13px 26px; font-size: 13px; font-weight: 600; color: #090f11; font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: background 0.3s;" style-hover="background: #c8a35e;">Katıl</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ newsletterDone }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #d9bc85;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b08d4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Kaydınız alındı — hoş geldiniz.
+        </p>
+      </sc-if>
+    </div>
+    <div style="max-width: 1360px; margin: 0 auto; padding: 5rem 3rem 3rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;">
+      <div>
+        <p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 500; color: #f3efe6;">CSR Dental</p>
+        <p style="margin: 16px 0 0; max-width: 320px; font-size: 14px; line-height: 1.7; color: #93a5a8;">2005'den beri Türkiye'deki diş hekimleri ve kliniklere implant sistemi, biyomateryal, hassas tutucu ve dijital ekipman tedariki.</p>
+        <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{ brands }}" as="b" hint-placeholder-count="5">
+            <span style="border: 1px solid rgba(233,239,239,0.12); border-radius: 999px; padding: 5px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(147,165,168,0.8);">{{ b.name }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #b08d4a;">Ürünler</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="5">
+            <a href="#" onClick="{{ cat.open }}" style="font-size: 14px; color: #93a5a8; transition: color 0.25s; cursor: pointer;" style-hover="color: #f3efe6;">{{ cat.shortName }}</a>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #b08d4a;">Kurumsal</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="#" onClick="{{ goHome }}" style="font-size: 14px; color: #93a5a8; transition: color 0.25s; cursor: pointer;" style-hover="color: #f3efe6;">Ana Sayfa</a>
+          <a href="#" onClick="{{ goBlog }}" style="font-size: 14px; color: #93a5a8; transition: color 0.25s; cursor: pointer;" style-hover="color: #f3efe6;">Blog</a>
+          <a href="#" onClick="{{ goTeklif }}" style="font-size: 14px; color: #93a5a8; transition: color 0.25s; cursor: pointer;" style-hover="color: #f3efe6;">Fiyat Teklifi Al</a>
+        </div>
+      </div>
+      <div>
+        <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #b08d4a;">İletişim</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #93a5a8;">
+          <span>İçerenköy Mahallesi,<br>Ataşehir / İstanbul</span>
+          <a href="tel:+902165190316" style="color: #93a5a8;" style-hover="color: #f3efe6;">0216 519 03 16</a>
+          <a href="mailto:bilgi@csrdental.com" style="color: #93a5a8;" style-hover="color: #f3efe6;">bilgi@csrdental.com</a>
+          <a href="https://wa.me/905304200839" target="_blank" rel="noopener noreferrer" style="color: #d9bc85;" style-hover="color: #f3efe6;">WhatsApp: 0530 420 08 39</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid rgba(233,239,239,0.06);">
+      <div style="max-width: 1360px; margin: 0 auto; padding: 24px 3rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: rgba(147,165,168,0.55);">
+        <p style="margin: 0;">© 2026 CSR Dental İmplant ve Dental Ürünler. Tüm hakları saklıdır.</p>
+        <p style="margin: 0;">Distribütörü olunan markalar ilgili marka sahiplerinin tescilli markalarıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp yüzen buton -->
+  <a href="https://wa.me/905304200839?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" style="position: fixed; bottom: 28px; right: 28px; z-index: 60; display: flex; height: 56px; width: 56px; align-items: center; justify-content: center; border-radius: 50%; background: #25d366; box-shadow: 0 12px 32px rgba(0,0,0,0.4); transition: transform 0.3s;" style-hover="transform: scale(1.08);">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+  </a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}}">
+class Component extends DCLogic {
+  state = {
+    page: "home",
+    activeSlug: "implant-sistemleri",
+    cart: [],
+    fClinic: "", fName: "", fPhone: "", fEmail: "", fNote: "", fNews: "",
+    submitted: false,
+    formError: false,
+    newsletterDone: false,
+  };
+
+  nav(page, slug) {
+    this.setState({ page, activeSlug: slug || this.state.activeSlug, formError: false });
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  toggleCart(name) {
+    this.setState((s) => ({
+      cart: s.cart.includes(name) ? s.cart.filter((n) => n !== name) : [...s.cart, name],
+    }));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const brands = [
+      { name: "OMNItech İmplant", country: "Türkiye" },
+      { name: "Medigma İmplant", country: "Almanya" },
+      { name: "Implant Direct", country: "Amerika" },
+      { name: "Inclusive İmplant", country: "Amerika" },
+      { name: "Venüs İmplant (Venüscon)", country: "Türkiye" },
+    ];
+    const cats = [
+      { slug: "implant-sistemleri", num: "01", name: "İmplant Sistemleri", shortName: "İmplant Sistemleri",
+        oneLiner: "Medigma, Venüscon ve İres implant hatları ile tam protetik üst yapı parçaları — iyileşme başlığından multi-unit'e kadar.",
+        heroSpecs: [{ label: "Yüzey işlemi", value: "SLA / RBM" }, { label: "Çap aralığı", value: "3.3–6.0 mm" }, { label: "Bağlantı tipi", value: "İç hex / konik" }],
+        items: ["Dental İmplant", "İyileşme Başlığı", "Ölçü Postu", "Analog", "Abutment", "Multi Unit Parçalar", "Ti-Bas"],
+        image: "images/mars-implant.png", caption: "MARS™ · AB/AE · Ti 6Al 4V ELI" },
+      { slug: "attachment-sistemleri", num: "02", name: "Attachment Sistemleri", shortName: "Attachment Sistemleri",
+        oneLiner: "Hareketli protez retansiyonu için ball, locator ve bar attachment çözümleri.",
+        heroSpecs: [{ label: "Sistem tipi", value: "Ball / Locator / Bar" }, { label: "Retansiyon kepi", value: "Değiştirilebilir lastik" }, { label: "Uyumluluk", value: "Çoklu platform" }],
+        items: ["Ball Atachman", "Ball Atachman Kep ve Lastikleri", "Locator Abutment", "Locator Lastikleri ve Kepler", "Bar Atachman Sistemleri"],
+        image: "images/fix-a-dent-implant.png", caption: "FIX-A-DENT™ · ATTACHMENT" },
+      { slug: "greft-ve-membran-urunleri", num: "03", name: "Greft ve Membran Ürünleri", shortName: "Greft & Membran",
+        oneLiner: "Ti-oss, Maxxeus, Dora, Ubgen Greft ve T-Barrier, Collagen At Membran ürünleri.",
+        heroSpecs: [{ label: "Tip", value: "Kemik tozu / Membran" }, { label: "Partikül boyutu", value: "0.25–1.0 mm" }, { label: "Membran süresi", value: "4–6 ay rezorbe" }],
+        items: ["Ti-oss Greft", "Maxxeus Greft", "Dora Greft", "Ubgen Greft (RE-BONE®)", "T-Barrier Dental Membran", "Collagen At Membran", "Membran Çivisi ve Sabitleme Vidaları"],
+        image: "images/surface-sem-abae.jpg", caption: "SEM · YÜZEY MİKROYAPISI" },
+      { slug: "cerrahi-kit-ve-setler", num: "04", name: "Cerrahi Kit ve Setler", shortName: "Cerrahi Kit & Setler",
+        oneLiner: "Universal kit, sinüs lifting seti, frez seti ve implant çıkarma setleri.",
+        heroSpecs: [{ label: "Set tipi", value: "Sinüs lifting / Frez" }, { label: "Sterilizasyon", value: "Otoklav uyumlu" }, { label: "Kutu içeriği", value: "Vaka bazlı" }],
+        items: ["Dental Universal Kit", "İmplant Bulucu ve Çıkarma Seti", "Sinüs Lifting Seti", "Stoplu Frez Seti"],
+        image: "images/mars-trio-hero.jpg", caption: "CERRAHİ SET · OTOKLAV UYUMLU" },
+      { slug: "cihazlar", num: "05", name: "Cihazlar", shortName: "Cihazlar",
+        oneLiner: "Osstell, ağız içi tarayıcı, fizyodispenser ve piezo surgical — WH, NSK, Woodpecker, X Cube marka seçenekleriyle.",
+        heroSpecs: [{ label: "Osstell ölçümü", value: "ISQ değeri" }, { label: "Tarayıcı hassasiyeti", value: "< 50 µm" }, { label: "Markalar", value: "WH / NSK / Woodpecker" }],
+        items: ["Osstell Cihazı", "Ağız İçi Tarama Cihazı (3D)", "Fizyodispenser (WH, Woodpecker, NSK, X Cube)", "Piezo Surgical (WH, NSK, Woodpecker)"],
+        image: "images/fix-konisch-sd-implant.png", caption: "KLİNİK CİHAZLAR" },
+    ];
+    const activeCat = cats.find((c) => c.slug === s.activeSlug) || cats[0];
+
+    const setField = (key) => (e) => this.setState({ [key]: e.target.value });
+    const go = (page, slug) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.nav(page, slug); };
+
+    const navLinks = [
+      { label: "İmplant", slug: "implant-sistemleri" },
+      { label: "Hassas Tutucular", slug: "attachment-sistemleri" },
+      { label: "Greft & Membran", slug: "greft-ve-membran-urunleri" },
+      { label: "Cerrahi Setler", slug: "cerrahi-kit-ve-setler" },
+      { label: "Cihazlar", slug: "cihazlar" },
+    ].map((l) => ({
+      ...l,
+      go: go("category", l.slug),
+      color: s.page === "category" && s.activeSlug === l.slug ? "#f3efe6" : "#93a5a8",
+    }));
+    navLinks.push({ label: "Blog", go: go("blog"), color: s.page === "blog" ? "#f3efe6" : "#93a5a8" });
+
+    const posts = [
+      { title: "OMNItech, Medigma, Implant Direct, Inclusive, Venüs: 2026'da Hangi İmplant Sistemini Seçmeli?", mins: 6, date: "25 HAZ 2026" },
+      { title: "Kemik Grefti Seçerken Partikül Boyutu Neden Önemli?", mins: 5, date: "19 HAZ 2026" },
+      { title: "Ti-Bas (Ti-Base) Nedir? Dijital İş Akışındaki Rolü", mins: 4, date: "08 HAZ 2026" },
+      { title: "Sinüs Lifting Seti: Cerrahi Öncesi Bilinmesi Gerekenler", mins: 6, date: "22 MAY 2026" },
+      { title: "Osstell ile İmplant Stabilitesi Nasıl Ölçülür?", mins: 5, date: "05 MAY 2026" },
+      { title: "Locator Abutment mı, Ball Attachment mı? Karşılaştırma", mins: 5, date: "20 NİS 2026" },
+      { title: "Diş Estetiği Rehberi: Temel Kavramlar", mins: 5, date: "02 NİS 2026" },
+      { title: "Türkiye'de Diş Kliniği Seçerken Dikkat Edilmesi Gerekenler", mins: 6, date: "10 MAR 2026" },
+      { title: "Zirkonyum Kaplama Nedir? Materyal ve Kullanım Alanları", mins: 5, date: "03 ŞUB 2026" },
+      { title: "İmplant Fiyatları 2026: Fiyatı Belirleyen Faktörler", mins: 6, date: "15 OCA 2026" },
+    ];
+
+    const waCategoryLink = "https://wa.me/905304200839?text=" + encodeURIComponent("Merhaba, " + activeCat.name + " hakkında bilgi ve fiyat almak istiyorum.");
+
+    return {
+      // routing flags
+      isHome: s.page === "home",
+      isCategory: s.page === "category",
+      isBlog: s.page === "blog",
+      isTeklif: s.page === "teklif",
+      // nav
+      navLinks,
+      goHome: go("home"),
+      goBlog: go("blog"),
+      goTeklif: go("teklif"),
+      goImplant: go("category", "implant-sistemleri"),
+      // data
+      brands,
+      marqueeBrands: [...brands, ...brands],
+      categories: cats.map((c) => ({ ...c, open: go("category", c.slug) })),
+      activeCat,
+      activeItems: activeCat.items.map((name) => {
+        const inCart = s.cart.includes(name);
+        return {
+          name,
+          toggle: () => this.toggleCart(name),
+          btnLabel: inCart ? "✓ Listede" : "Teklife Ekle",
+          btnBg: inCart ? "#10181a" : "transparent",
+          btnColor: inCart ? "#f5f3ee" : "#10181a",
+          btnBorder: inCart ? "#10181a" : "rgba(16,24,26,0.25)",
+        };
+      }),
+      medigmaLines: ["MARS™", "FIXTITE™-S", "FIX-A-DENT™", "FIX KONISCH™", "FIX-1™"],
+      stats: [
+        { value: "2005", label: "kuruluş" },
+        { value: "81", label: "il'e sevkiyat" },
+        { value: "5", label: "yetkili marka" },
+        { value: "6", label: "biyomateryal" },
+      ],
+      provinces: ["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Trabzon", "Gaziantep", "Erzurum"],
+      homePosts: posts.slice(0, 3),
+      allPosts: posts,
+      waCategoryLink,
+      // cart
+      cartCount: s.cart.length,
+      hasCart: s.cart.length > 0,
+      noCart: s.cart.length === 0,
+      cartItems: s.cart.map((name) => ({ name, remove: () => this.toggleCart(name) })),
+      // form
+      fClinic: s.fClinic, fName: s.fName, fPhone: s.fPhone, fEmail: s.fEmail, fNote: s.fNote, fNews: s.fNews,
+      onClinic: setField("fClinic"), onName: setField("fName"), onPhone: setField("fPhone"),
+      onEmail: setField("fEmail"), onNote: setField("fNote"), onNews: setField("fNews"),
+      formError: s.formError,
+      submitted: s.submitted,
+      notSubmitted: !s.submitted,
+      submitForm: () => {
+        if (!s.fClinic.trim() || !s.fName.trim() || !s.fPhone.trim()) {
+          this.setState({ formError: true });
+          return;
+        }
+        this.setState({ submitted: true, formError: false });
+        window.scrollTo({ top: 0 });
+      },
+      resetForm: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ submitted: false, page: "home" }); window.scrollTo({ top: 0 }); },
+      // newsletter
+      newsletterIdle: !s.newsletterDone,
+      newsletterDone: s.newsletterDone,
+      submitNews: () => { if (s.fNews.trim()) this.setState({ newsletterDone: true }); },
+    };
+  }
+}
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "CSR Dental - Premium v3";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…}. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: ≥2 visible non-fixed children, each with authored px width
+  // AND height, all within ±2px of each other. Off unless the page opts in
+  // via data-om-multi-frame on the stop element — guards against card grids
+  // and pricing tables that match the geometry but aren't separate canvases.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var cands = [];
+    for (var k = 0; k < el.children.length; k++) {
+      var ch = el.children[k];
+      var cs; try { cs = getComputedStyle(ch); } catch (e) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+      var rc = rectOf(ch);
+      if (rc.width < 2 || rc.height < 2) continue;
+      if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+      cands.push(rc);
+    }
+    if (cands.length >= 2) {
+      var w0 = cands[0].width, h0 = cands[0].height, ok = true;
+      for (var q = 1; q < cands.length; q++)
+        if (Math.abs(cands[q].width - w0) > 2 || Math.abs(cands[q].height - h0) > 2) ok = false;
+      if (ok) return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (__m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
